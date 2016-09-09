@@ -1,0 +1,1 @@
+For detailed information on using the [<code>System.Management.Automation</code>](https://msdn.microsoft.com/en-us/library/system.management.automation(v=vs.85).aspx) library, see [Writing a Windows PowerShell Host Application](https://msdn.microsoft.com/en-us/library/ee706563(v=vs.85).aspx).
