@@ -47,16 +47,56 @@ A [<code>PowerShell</code>](https://msdn.microsoft.com/en-us/library/system.mana
 ```csharp
 using (PowerShell ps = PowerShell.Create())
 {
-    
+    ps.Runspace = rs;
+    ps.Commands.AddCommand(queryWmi);
+    var psResults = ps.Invoke();
 }
 ```
 
 If the pipeline had errors and the number of error objects in the stream is greater than zero, the exception messages are aggregated using the [<code>GetExceptionMessageChain()</code>](https://github.com/JaimeStill/PowerShellAPIFramework/blob/master/PowerShellAPIFramework.Core/Extensions/UtilityExtensions.cs) extensions method and re-thrown.
 
+```csharp
+if (ps.HadErrors)
+{
+    if (ps.Streams.Errors.Count > 0)
+    {
+        var exceptions = new StringBuilder();
+
+        foreach (var error in ps.Streams.Error)
+        {
+            exceptions.AppendLine(error.Exception.GetExceptionMessageChain());
+        }
+
+        throw new Exception(excpetions.ToString());
+    }
+}
+```
+
 Otherwise, the [<code>Collection\<PSObject\></code>](https://msdn.microsoft.com/en-us/library/system.management.automation.psobject(v=vs.85).aspx) is enumerated, the <code>Properties</code> collection is cast to an [<code>IEnumerable\<PropertyValueModel\></code>](https://github.com/JaimeStill/PowerShellAPIFramework/blob/master/PowerShellAPIFramework.Core/Models/PropertyValueModel.cs), and assigned to a [<code>ResultModel</code>](https://github.com/JaimeStill/PowerShellAPIFramework/blob/master/PowerShellAPIFramework.Core/Models/ResultModel.cs) object. After the enumeration completes, the results are returned.
+
+```csharp
+foreach (var result in psResults)
+{
+    var resultModel = new ResultModel
+    {
+        propertyValues = result.Properties.Select(x => new PropertyValueModel
+        {
+            property = x.Name,
+            value = x.Value
+        }).AsEnumerable()
+    };
+
+    results.Add(resultModel);
+}
+...
+return results.AsEnumerable();
+```
 
 If, at any time an exception is caught, the messages are aggregated and re-thrown.
 
 ```csharp
-
+catch (Exception ex)
+{
+    throw new Exception(ex.GetExceptionMessageChain());
+}
 ```
