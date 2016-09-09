@@ -44,4 +44,4 @@ $wmi = Get-WmiObject -ComputerName $computername -Namespace $wmiNamespace
 $wmi | select $properties
 ```
 
-Now, when writing the extension method that executes the script, the CLR objects that define the parameters can be set against the <code>Command</code> class that contains the script.
+Now, when writing the extension method that executes the script, the CLR objects that define the parameters can be set against the <code>Command</code> class that contains the script. Move the script into the Scripts folder in the .Core project, open the properties for the file, and set <code>Build Action: Embedded Resource</code>.
