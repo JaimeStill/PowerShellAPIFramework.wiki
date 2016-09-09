@@ -6,7 +6,9 @@ $credential = Get-Credential
 $properties = (Read-Host 'Set Select-Object Details') -split ' +|, *'
 $query = Read-Host 'Input Test Query'
 
-$wmi = Get-WmiObject -ComputerName SomeComputerName -Namespace root\cimv2 -Query $query -Credential $credential
+$wmi = Get-WmiObject -ComputerName SomeComputerName -Namespace root\cimv2 
+    -Query $query -Credential $credential
+
 $wmi | select $properties
 ```
 
@@ -36,7 +38,9 @@ Param(
     [Parameter()]
     [PSCredential]$credential
 )
-$wmi = Get-WmiObject -ComputerName $computername -Namespace $wmiNamespace -Query $query -Credential $credential
+$wmi = Get-WmiObject -ComputerName $computername -Namespace $wmiNamespace 
+    -Query $query -Credential $credential
+
 $wmi | select $properties
 ```
 
