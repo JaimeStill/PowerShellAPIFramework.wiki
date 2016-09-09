@@ -1,4 +1,4 @@
-### [PowerShellAPIFramework.Core/Scripts](https://github.com/JaimeStill/PowerShellAPIFramework/tree/master/PowerShellAPIFramework.Core/Scripts)
+## [PowerShellAPIFramework.Core/Scripts](https://github.com/JaimeStill/PowerShellAPIFramework/tree/master/PowerShellAPIFramework.Core/Scripts)
 
 For detailed information on PowerShell development, see [Getting Started with Windows PowerShell](https://msdn.microsoft.com/en-us/library/system.management.automation(v=vs.85).aspx).
 
