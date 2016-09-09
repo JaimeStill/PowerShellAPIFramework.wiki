@@ -1,3 +1,5 @@
+### [PowerShellAPIFramework.Core/Extensions/UtilityExtensions.cs](https://github.com/JaimeStill/PowerShellAPIFramework/blob/master/PowerShellAPIFramework.Core/Extensions/UtilityExtensions.cs)
+
 Before the script can be executed, it must be retrieved from the assembly. Using <code>System.Reflection.Assembly</code>, the resource stream for the embedded resource can be retrieved by getting the exectuting assembly. Using a <code>StreamReader</code>, the text from the file can be assigned to a variable and returned.
 
 To do this, an extension method is created for <code>string</code> that represents the fully-qualified name of the resource to be retrieved.
