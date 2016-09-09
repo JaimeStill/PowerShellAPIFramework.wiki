@@ -1,3 +1,5 @@
+### [PowerShellAPIFramework.Core/Models](https://github.com/JaimeStill/PowerShellAPIFramework/tree/master/PowerShellAPIFramework.Core/Models)
+
 The Class Models to be created serve two purposes: to represent the data to be sent / received from PowerShell, and to represent the data to be sent / received from Angular as JSON objects. With this in mind, a few things need to be covered.
 
 Let's review the parameters contained in the PowerShell script written in the first step:
