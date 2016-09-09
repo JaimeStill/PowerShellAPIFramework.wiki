@@ -1,5 +1,3 @@
-## In Progress
-
 The Class Models to be created serve two purposes: to represent the data to be sent / received from PowerShell, and to represent the data to be sent / received from Angular as JSON objects. With this in mind, a few things need to be covered.
 
 Let's review the parameters contained in the PowerShell script written in the first step:
@@ -48,4 +46,19 @@ public class QueryWmiModel
 
 As said above, we will not only be sending data to PowerShell, but also receiving data. Data returned from PowerShell will be returned as a [<code>Collection\<PSObject\></code>](https://msdn.microsoft.com/en-us/library/system.management.automation.psobject(v=vs.85).aspx). PSObject contains a collection called [<code>Properties</code>](https://msdn.microsoft.com/en-us/library/system.management.automation.psobject.properties(v=vs.85).aspx) that contains the data we need. Each property is a [<code>PSPropertyInfo</code>](https://msdn.microsoft.com/en-us/library/system.management.automation.pspropertyinfo(v=vs.85).aspx) instance that contain a <code>string Name</code> property, which represents the property name, and an <code>object Value</code> property, which represents the data for that instance.
 
-With this in mind
+With this in mind, the remaining two class model is as follows:
+
+```csharp
+public class PropertyValueModel
+{
+    public string name { get; set; }
+    public object value { get; set; }
+}
+
+public class ResultModel
+{
+    public IEnumerable<PropertyValueModel> propertyValues { get; set; }
+}
+```
+
+Each <code>PSObject</code> returned will be represented by a <code>ResultModel</code> object. Given the retrieved properties will not be known until runtime, each property and its corresponding value are represented by an instance of <code>PropertyValueModel</code>, which are contained in the <code>propertyValues</code> collection in <code>ResultModel</code>.
