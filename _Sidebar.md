@@ -2,6 +2,8 @@
 
 * [Home](https://github.com/JaimeStill/PowerShellAPIFramework/wiki)
 
+<hr />
+
 ### Workflow Steps
 
 * [PowerShell Scripts](https://github.com/JaimeStill/PowerShellAPIFramework/wiki/PowerShell-Scripts)
