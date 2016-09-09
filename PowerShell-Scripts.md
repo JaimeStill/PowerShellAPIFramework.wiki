@@ -1,3 +1,5 @@
+[### PowerShellAPIFramework.Core/Scripts](https://github.com/JaimeStill/PowerShellAPIFramework/tree/master/PowerShellAPIFramework.Core/Scripts)
+
 For detailed information on PowerShell development, see [Getting Started with Windows PowerShell](https://msdn.microsoft.com/en-us/library/system.management.automation(v=vs.85).aspx).
 
 Before adding scripts to the solution, they should be written and tested in the PowerShell IDE provided by the Windows Management Framework. This way, the script can be tested in real time apart from the solution. Once the script is in working order, you might have something like the following that executes WMI queries on remote workstations in a domain:
