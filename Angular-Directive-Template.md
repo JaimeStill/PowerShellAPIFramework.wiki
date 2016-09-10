@@ -95,6 +95,7 @@ With this template configuration, we know that the JavaScript code for the direc
 <pre>
 scope.model = wmiSvc.queryModel
 scope.resultsModel = wmiSvc.resultsModel
+scope.pagedModel is a local scope object that will be used by paged-container to create the paginated results
 scope.testQuery() will ultimately call wmiSvc.queryWmi()
 scope.newProperty is a scope specific string used to bind to the new property input element
 scope.addProperty() is a scope specific function for adding properties to the properties array
