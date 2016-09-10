@@ -1,5 +1,3 @@
-# In Progress
-
 ## Setup
 
 Check the version of PowerShell you have installed by opening up powershell and running:
@@ -23,7 +21,7 @@ Add a new Windows Class Library project to the PowerShellAPI solution by right-c
 
 ![4 class library](https://cloud.githubusercontent.com/assets/14102723/18413467/c532c9ae-7776-11e6-962e-5d0dc4b2cefc.png)
 
-Delete the Class1.cs file from the project. Add the following folders to the project:
+Delete the <code>Class1.cs</code> file from the project. Add the following folders to the project:
 
 <pre>
 Extensions
@@ -58,7 +56,196 @@ Install-Package toastr
 
 ![9 install packages](https://cloud.githubusercontent.com/assets/14102723/18413509/d5cd22e0-7777-11e6-845a-cf6ef82ef12a.png)
 
+In the <code>Scripts</code> folder, create a folder named <code>lib</code>. Delete the following files:
 
+<pre>
+angular-mocks.js
+jquery-1.10.2.intellisense.js
+jquery.validate* files
+modernizr-*
+</pre>
+
+Move the rest of the files, with the exception of <code>_references.js</code>, to the lib folder.
+
+Create a folder named <code>app</code> in the <code>Scripts</code> folder. In the <code>app</code> folder, create a folder named <code>core</code>. In the <code>core</code> folder, create a folder named <code>services</code>.
+
+![10 scripts layout](https://cloud.githubusercontent.com/assets/14102723/18413527/61f9bbde-7778-11e6-8ccd-693d34b059ce.png)
+
+In the <code>Scripts/app</code> folder, create an <code>app.js</code> file with the following content:
+
+```js
+var powershellApp = angular.module('app', []);
+```
+
+Open <code>App_Start/BundleConfig</code>, delete the existing bundles, and setup the bundles as follows:
+
+```csharp
+bundles.Add(new ScriptBundle("~/bundles/core").Include(
+    "~/Scripts/lib/jquery-{version}.js",
+    "~/Scripts/lib/bootstrap.js",    
+    "~/Scripts/lib/respond.js",
+    "~/Scripts/lib/toastr.js",
+    "~/Scripts/lib/angular.js",
+    "~/Scripts/app/*.js"));
+
+bundles.Add(new ScriptBundle("~/bundles/app").Include(
+    "~/Scripts/app/core/services/*.js",
+    "~/Scripts/app/core/*.js"));
+
+bundles.Add(new StyleBundle("~/content/css").Include(
+    "~/Content/bootstrap.css",
+    "~/Content/toastr.css",
+    "~/Content/site.css"));
+```
+
+In the <code>Content</code> folder, create a folder named <code>templates</code>
+
+Open <code>Controllers/HomeController.cs</code>, delete all of the action methods, then add the following action method, also adding a reference to <code>System.Threading.Tasks</code>:
+
+```csharp
+public Task<ActionResult> Index()
+{
+    return Task.Run(() =>
+    {
+        return (ActionResult)View();
+    });
+}
+```
+
+At this point, you will need to build the solution to generate the .dll reference to the .Core project. If this isn't done, Visual Studio will gripe when you try to add a Web API controller.
+
+Right-Click Controllers -> Add -> Controller. Select Web API 2 Controller - Empty, then click Add.
+
+![11 web api controller](https://cloud.githubusercontent.com/assets/14102723/18413539/d4afffc6-7778-11e6-84d7-6de927fcd766.png)
+
+Name the controller <code>{whatever}ApiController</code>, then click Add. I named mine <code>WmiApiController</code>.
+
+Expand the <code>Views/Home</code> folder, and delete <code>About.cshtml</code> and <code>Contact.cshtml</code>.
+
+Open <code>Index.cshmtl</code> and replace the markup with the following:
+
+```cshtml
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    <h1>PowerShell API</h1>
+    <p class="lead">Angular / WebAPI interface for interacting with PowerShell</p>
+    <p><a href="https://github.com/JaimeStill/PowerShellAPIFramework" target="_blank" class="btn btn-primary btn-lg">GitHub &raquo;</a></p>
+</div>
+<query-wmi></query-wmi>
+```
+
+Open <code>_Layout.cshtml</code> and replace the markup with the following:
+
+```cshtml
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - PowerShell API</title>
+    @Styles.Render("~/content/css")
+</head>
+<body>
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    @Scripts.Render("~/bundles/core")
+    @Scripts.Render("~/bundles/app")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+```
+
+The following Angular services are added to <code>Scripts/app/core/services</code>. 
+
+<code>toastrSvc</code> is used to manage toasts using toastr. I use it as a service like this so that I have standardized toastr options that only have to be set once. 
+
+<code>utilitySvc</code> is used to provide client functionality that should be available across the application. In this case, it's only used to simplify the toasting of error messages.
+
+### toastrSvc.js
+
+```js
+(function () {
+    var toastrSvc = function () {
+        var
+            options = {
+                "closeButton": false,
+                "debug": false,
+                "newestOnTop": false,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "preventDuplicates": true,
+                "onclick": null,
+                "showDuration": "300",
+                "hideDuration": "500",
+                "timeOut": "3500",
+                "extendedTimeOut": "300",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "slideDown",
+                "hideMethod": "fadeOut"
+            },
+            alertSuccess = function (message, title) {
+                toastr.success(message, title);
+            },
+            alertInfo = function (message, title) {
+                toastr.info(message, title);
+            },
+            alertWarning = function (message, title) {
+                toastr.warning(message, title);
+            },
+            alertError = function (message, title) {
+                toastr.error(message, title);
+            },
+            setToastrOptions = function (options) {
+                toastr.options = options;
+            };
+
+        toastr.options = options;
+
+        return {
+            alertSuccess: alertSuccess,
+            alertInfo: alertInfo,
+            alertWarning: alertWarning,
+            alertError: alertError,
+            setToastrOptions: setToastrOptions
+        };
+    };
+
+    powershellApp.factory('toastrSvc', toastrSvc);
+}());
+```
+
+### utilitySvc.js
+
+```js
+(function () {
+    var utilitySvc = function (toastrSvc) {
+        toastErrorMessage = function (err, message) {
+            if (err.ExceptionMessage) {
+                toastrSvc.alertError(err.ExceptionMessage, message);
+            } else if (err.Message) {
+                toastrSvc.alertError(err.Message, message);
+            } else if (err) {
+                toastrSvc.alertError(err, message);
+            } else {
+                toastrSvc.alertError("Unspecified Error Interacting with PowerShell API", message);
+            }
+        };
+
+        return {
+            toastErrorMessage: toastErrorMessage
+        };
+    };
+
+    utilitySvc.$inject = ['toastrSvc'];
+    powershellApp.factory('utilitySvc', utilitySvc);
+}());
+```
 
 ## Workflow Steps
 1. [Write PowerShell Scripts](https://github.com/JaimeStill/PowerShellAPIFramework/wiki/PowerShell-Scripts)
